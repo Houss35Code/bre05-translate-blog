@@ -1,0 +1,23 @@
+<h1>Liste des Articles</h1>
+
+<?php if (empty($posts)): ?>
+    <p>Aucun article trouvé.</p>
+<?php else: ?>
+    <?php foreach($posts as $post): ?>
+        <article>
+            <h2><?= $post->getTitle(); ?></h2>
+            
+            <p>
+                <small>
+                    Catégorie : <strong><?= $post->getCategory()->getTitle(); ?></strong>
+                </small>
+            </p>
+
+            <p><strong>Résumé :</strong> <?= $post->getExcerpt(); ?></p>
+            
+            <div class="content">
+                <?= $post->getContent(); ?>
+            </div>
+        </article>
+    <?php endforeach; ?>
+<?php endif; ?>

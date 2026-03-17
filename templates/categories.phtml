@@ -1,0 +1,10 @@
+<h1>Liste des Catégories</h1>
+
+<ul>
+    <?php foreach($categories as $category): ?>
+        <li>
+            <strong><?= $category->getTitle(); ?></strong><br>
+            <small><?= $category->getDescription(); ?></small>
+        </li>
+    <?php endforeach; ?>
+</ul>
